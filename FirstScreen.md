@@ -51,14 +51,17 @@ SECTION "Header", ROM0[$100]
 
 SECTION "Main", ROM0[$150]
 Start:
-    ld a, $01         ; Set Game Boy Color mode
-    ld [rLCDC], a     ; Turn on LCD display
+    ld a, 0x01         ; Load value into A (hex format)
+    ld [rLCDC], a      ; Turn on LCD display
 
     ld hl, Text       ; Load address of the text
     ld de, $9800      ; Load tilemap location in VRAM
     call PrintText    ; Call the PrintText function
 
-    jp $              ; Infinite loop to keep the screen on
+    jp .loop          ; Jump to infinite loop
+
+.loop:
+    jp .loop          ; Stay here forever (prevents crashing)
 
 PrintText:
     ld a, [hl]        ; Load character from Text
@@ -71,6 +74,7 @@ PrintText:
 
 Text:
     db "HELLO, GAME BOY!", 0  ; Our text, ending with 0
+
 ```
 
 ---
