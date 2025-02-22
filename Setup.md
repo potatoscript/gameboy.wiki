@@ -38,6 +38,21 @@ This is our **magic tool** that turns our code into a real Game Boy Color game! 
 
 #### 📥 How to Install RGBDS  
 1. Click the link above and **download the latest version** for your system (Windows, macOS, or Linux).  
+
+    #### 1️⃣ Click this link to go to the **RGBDS GitHub Releases Page**:  ➡️ [RGBDS Releases](https://github.com/gbdev/rgbds/releases)  
+
+    #### 2️⃣ Scroll down to the **"Assets"** section under the latest version.  
+
+    #### 3️⃣ Download the file for your operating system:  
+    🔹 **Windows:** `rgbds-<version>-windows.zip`  
+    🔹 **macOS:** `rgbds-<version>-macos.tar.gz`  
+    🔹 **Linux:** `rgbds-<version>-linux.tar.gz`  
+
+    #### 4️⃣ Extract the downloaded file to your **tools** folder inside your `GBC_Project` folder.  
+
+    #### 5️⃣ Follow the **Adding RGBDS to PATH** steps to use it from the terminal.  
+
+
 2. **Extract the ZIP file** to a folder on your computer.  
 3. Open the folder and find the files:  
    - `rgbasm.exe` (This assembles the code 🏗️)  
