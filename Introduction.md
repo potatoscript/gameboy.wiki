@@ -34,39 +34,57 @@ To make a game for the Game Boy Color, we need a few tools, just like how you ne
 
 ## 🔤 What Programming Language Are We Using? 🖥️
 
-### The Language: **Assembly Language** 💻
+### The Language: **C Language** 💻
 
-For Game Boy Color programming, we use **assembly language**. You may have heard of programming languages like **Python** 🐍 or **Java** ☕ before, but assembly language is a little different!
+For Game Boy Color programming, we will use **C language**. You may have heard of programming languages like **Python** 🐍 or **Java** ☕ before, but C is widely used for programming games on the Game Boy Color.
 
-#### 🧐 What is Assembly Language?
+#### 🧐 What is C Language?
 
-Assembly language is a **low-level programming language**. It’s very close to the machine language that the computer or game console can understand. In fact, assembly language is translated into machine code, which the Game Boy Color can directly run.
+C is a **high-level programming language** that is very popular for embedded systems, like the Game Boy Color. It’s a great choice because it's easier to write and understand than low-level languages like Assembly. C also gives us control over the hardware, while letting us write code more efficiently.
 
-**Why use assembly language for Game Boy Color games?**  
-- **Speed:** Assembly is fast and efficient, which is very important because the Game Boy Color doesn’t have a super-powerful processor like modern computers.
-- **Control:** It gives us complete control over what happens in the game. We can directly tell the Game Boy how to display things on the screen, move objects, and make sounds.
-
-However, assembly language is also a bit tricky because you have to tell the computer exactly what to do step-by-step.
-
----
-
-### 🧩 Parts of Assembly Language
-
-Assembly language has instructions that are very **simple**. Here are some examples of what these instructions do:
-
-- **LD A, 02h**: This instruction loads the value `02h` (which means 2 in hex) into the `A` register. It’s like telling the computer, “Put the number 2 into box A.”
-  
-- **JP Start**: This tells the Game Boy to **jump** to the part of the code called **Start**. It’s like saying, “Go to the section where the game begins.”
-
-- **CALL $0004**: This tells the Game Boy to call a special function at address `$0004`. It's like saying, “Hey Game Boy, do something special at this location.”
-
-These instructions are all part of the **Game Boy Color’s CPU**, which understands a very simple language. When we write in assembly, we give it clear instructions that tell the system what to do!
+**Why use C language for Game Boy Color games?**  
+- **Familiarity:** C is easier to learn and use compared to Assembly.
+- **Efficiency:** C allows us to write efficient code that works well on the Game Boy Color, even though it doesn’t have a super-powerful processor.
+- **Portability:** C code can be easily compiled and used on different platforms.
 
 ---
 
-### 🧰 Why Use RGBDS?
+### 🧩 Parts of C Code for Game Boy Color
 
-**RGBDS** is a set of tools that helps us turn our assembly language code into a real Game Boy Color game that we can play on the console or in an emulator. It’s like using a translator to turn your story written in one language into a language the Game Boy can understand.
+C language instructions are much more straightforward. Here’s an example of what a simple game code might look like:
+
+```c
+#include <gb/gb.h>    // Include the Game Boy library
+
+void main() {
+    // Set up the screen
+    DISPLAY_ON;
+
+    // Create a simple loop that runs the game
+    while(1) {
+        // Wait for input
+        if(joypad() & J_A) {
+            // Do something when the 'A' button is pressed
+        }
+
+        // Wait for the next frame
+        delay(100);
+    }
+}
+```
+
+Here’s what each part does:
+- **`#include <gb/gb.h>`**: Includes the Game Boy library that helps us access the Game Boy hardware.
+- **`DISPLAY_ON`**: Turns on the display.
+- **`while(1)`**: Starts an infinite loop that will keep the game running.
+- **`joypad()`**: Checks for button presses (e.g., A, B, Start).
+- **`delay(100)`**: Pauses the game for a short time to make it run at the right speed.
+
+---
+
+### 🧰 Why Use RGBDS? 
+
+**RGBDS** is a set of tools that helps us turn our C code into a real Game Boy Color game that we can play on the console or in an emulator. It’s like using a translator to turn your C code into something the Game Boy Color can understand.
 
 ---
 
@@ -113,31 +131,28 @@ Open **Notepad++** and create a new file. Let’s write a very simple "Hello Wor
 
 Type the following code in your text editor:
 
-```assembly
-SECTION "Main", ROM0[$100]
-  JP Start
+```c
+#include <gb/gb.h>    // Include the Game Boy library
 
-Start:
-  LD A, 02h
-  CALL $0004
-  LD HL, Message
-  LD DE, $C000
-  CALL $0934
+void main() {
+    DISPLAY_ON;    // Turn on the screen
 
-Loop:
-  JR Loop
+    // Display "Hello" on the screen
+    printf("Hello");
 
-Message:
-  DB "Hello", 0
+    while(1) {
+        // Game loop
+        wait_vbl_done();
+    }
+}
 ```
 
 ### 2. **What Did This Code Do?** 🤔
 
-- The first part, `SECTION "Main", ROM0[$100]`, tells the Game Boy Color to start the game at a certain place in memory.
-- The `LD A, 02h` and `CALL $0004` part makes sure the screen works.
-- The `LD HL, Message` and `LD DE, $C000` part tells the Game Boy Color to display a message.
-- The `Message:` part stores the text "Hello" that will show up on the screen when you run the game.
-- The `Loop:` part just keeps the game running forever so you can see the message.
+- The **`#include <gb/gb.h>`** includes the necessary Game Boy Color functions.
+- **`DISPLAY_ON`** turns on the display so we can see things on the screen.
+- **`printf("Hello")`** outputs the message "Hello" on the screen.
+- The **`while(1)`** keeps the game running in an infinite loop.
 
 ---
 
@@ -145,19 +160,16 @@ Message:
 
 Now that we’ve written the code, we need to turn it into something that the Game Boy Color can understand!
 
-1. Save the file with a `.asm` extension, like `hello.asm`.
-2. Open **Command Prompt** or **Terminal** (on macOS/Linux) and navigate to the folder where you saved your `.asm` file.
+1. Save the file with a `.c` extension, like `hello.c`.
+2. Open **Command Prompt** or **Terminal** (on macOS/Linux) and navigate to the folder where you saved your `.c` file.
 3. Type the following command to turn the code into a real Game Boy Color file:
 
 ```bash
-rgbasm -o hello.obj hello.asm
-rgblink -o hello.gb hello.obj
-rgbfix -v -p 0 hello.gb
+rgbcc hello.c -o hello.gb
 ```
 
-- `rgbasm` turns the code into something the Game Boy Color can understand.
-- `rgblink` combines the files together to make the game.
-- `rgbfix` adds the final touches so we can play the game on the real Game Boy Color.
+- **`rgbcc`** compiles the C code into a Game Boy Color file.
+- **`hello.gb`** is the output file that we can play on the Game Boy Color.
 
 ---
 
@@ -184,5 +196,6 @@ In the next tutorial, we’ll learn how to move your player character around the
 You now know how to:
 
 - Set up the tools for making a Game Boy Color game.
-- Write a basic Game Boy Color program to display text.
+- Write a basic Game Boy Color program in C to display text.
 - Test your game in an emulator.
+
