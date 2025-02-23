@@ -1,20 +1,19 @@
-# Game Boy Color Shooting Game Tutorial Menu:
+# **Game Boy Color Shooting Game Tutorial Menu (C Language Version)**:
 
 | Title | Description |
 |-------|-------------|
-| [Introduction to Game Boy Color Programming](https://github.com/potatoscript/gameboy/wiki/Introduction) | Overview of how to create games for Game Boy Color and the tools we’ll use. |
-| [Setting Up Development Environment](https://github.com/potatoscript/gameboy/wiki/Setup) | How to install and set up all the programs you'll need to create a Game Boy Color game (like RGBDS and BGB). |
-| [First Game: Your First Screen](https://github.com/potatoscript/gameboy/wiki/FirstScreen) | How to make a simple game screen that shows up when you start the game. |
-| [Creating the Player Character](https://github.com/potatoscript/gameboy/wiki/PlayerCharacter) | Learn how to create your main character (like a spaceship or a shooter). |
-| [Making the Player Move](https://github.com/potatoscript/gameboy/wiki/PlayerMovement) | How to make the player character move using the Game Boy Color buttons. |
-| [Creating Bullets](https://github.com/potatoscript/gameboy/wiki/Bullets) | How to make the player shoot bullets in the game to attack enemies. |
-| [Adding Enemies](https://github.com/potatoscript/gameboy/wiki/Enemies) | How to add enemies that will appear on the screen for the player to shoot at. |
-| [Enemy Movement](https://github.com/potatoscript/gameboy/wiki/EnemyMovement) | Learn how to make the enemies move, either randomly or following the player. |
-| [Collision Detection](https://github.com/potatoscript/gameboy/wiki/CollisionDetection) | How to detect when a bullet hits an enemy or when the player crashes into an enemy. |
-| [Game Score](https://github.com/potatoscript/gameboy/wiki/Score) | Adding a score to the game that shows how many enemies the player has destroyed. |
-| [Game Over Screen](https://github.com/potatoscript/gameboy/wiki/GameOverScreen) | Creating a screen that shows up when the player loses all their lives or beats the game. |
-| [Final Touches: Music and Sound Effects](https://github.com/potatoscript/gameboy/wiki/Sound) | How to add sound effects like shooting noises and background music. |
-| [Testing the Game](https://github.com/potatoscript/gameboy/wiki/Testing) | How to test your game on your computer to make sure everything works. |
-| [Uploading to SD Card](https://github.com/potatoscript/gameboy/wiki/Upload) | How to upload the game to an SD card so you can play it on a real Game Boy Color device. |
-| [Play Your Game on Game Boy Color](https://github.com/potatoscript/gameboy/wiki/PlayOnDevice) | How to play your game on the Game Boy Color after uploading it to the SD card. |
-
+| [Introduction to Game Boy Color Programming in C](https://github.com/potatoscript/gameboy/wiki/Introduction) | Overview of how to create games for Game Boy Color in C, including the tools and libraries (like GBDK) we’ll use. |
+| [Setting Up Development Environment for C](https://github.com/potatoscript/gameboy/wiki/Setup) | How to install and set up the C programming environment for Game Boy Color development using GBDK (including lcc, rgblink, rgbfix). |
+| [First Game: Your First Screen in C](https://github.com/potatoscript/gameboy/wiki/FirstScreen) | How to create a simple screen in C that shows up when you start the game using `set_bkg_tiles` and other C functions. |
+| [Creating the Player Character in C](https://github.com/potatoscript/gameboy/wiki/PlayerCharacter) | Learn how to create your main character (e.g., spaceship or shooter) using C and display it on the screen with tile-based graphics. |
+| [Making the Player Move in C](https://github.com/potatoscript/gameboy/wiki/PlayerMovement) | How to make the player character move using Game Boy Color buttons (`joypad()` function) in C. |
+| [Creating Bullets in C](https://github.com/potatoscript/gameboy/wiki/Bullets) | How to create bullets in C that the player can shoot to attack enemies using sprites or background tiles. |
+| [Adding Enemies in C](https://github.com/potatoscript/gameboy/wiki/Enemies) | How to add enemies in C, including their appearance, behavior, and movement on the screen. |
+| [Enemy Movement in C](https://github.com/potatoscript/gameboy/wiki/EnemyMovement) | Learn how to program enemy movement in C, either randomly or following the player using sprite data and update functions. |
+| [Collision Detection in C](https://github.com/potatoscript/gameboy/wiki/CollisionDetection) | How to detect collisions between bullets and enemies, or between the player and enemies, using C functions to check coordinates and sprite overlap. |
+| [Game Score in C](https://github.com/potatoscript/gameboy/wiki/Score) | Add a score counter in C to track how many enemies the player has destroyed, and display the score on the screen. |
+| [Game Over Screen in C](https://github.com/potatoscript/gameboy/wiki/GameOverScreen) | Create a game over screen in C that shows when the player loses all lives or defeats all enemies. |
+| [Final Touches: Music and Sound Effects in C](https://github.com/potatoscript/gameboy/wiki/Sound) | How to add sound effects and background music using C with GBDK’s sound functions. |
+| [Testing the Game in an Emulator](https://github.com/potatoscript/gameboy/wiki/Testing) | How to test your Game Boy Color game on an emulator like BGB or SameBoy, and check for bugs. |
+| [Uploading to SD Card (for Real Device)](https://github.com/potatoscript/gameboy/wiki/Upload) | Learn how to upload the game ROM to an SD card using tools like `rgbfix`, so you can run it on a real Game Boy Color device. |
+| [Play Your Game on Game Boy Color](https://github.com/potatoscript/gameboy/wiki/PlayOnDevice) | How to play your C-based Game Boy Color game on the real device after uploading it to the SD card. |
