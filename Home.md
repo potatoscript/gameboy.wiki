@@ -1,4 +1,4 @@
-# **Game Boy Color Shooting Game Tutorial Menu (C Language Version)**:
+# **Game Boy Color Shooting Game Tutorial Menu**:
 
 | Title | Description |
 |-------|-------------|
