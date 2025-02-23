@@ -123,7 +123,7 @@ Before we move on, let’s **check if everything is installed correctly**.
 1. Open **Command Prompt (Windows)** or **Terminal (Mac/Linux)**.  
 2. Type the following command and press Enter:  
    ```bash
-   lcc --version
+   lcc -v
    ```  
 3. If it shows a version number, **GBDK is installed correctly!** 🎉  
 
