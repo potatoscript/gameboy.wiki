@@ -1,4 +1,4 @@
-# 🎮 **Creating the Player Character in C (Game Boy Color)**  
+# 🎮 **Creating the Player Character in C**  
 
 Welcome to the next step in our Game Boy Color journey! In this tutorial, we’ll **create a player character** that can move around the screen. 💪  
 
@@ -146,11 +146,6 @@ If no errors appear, you’ve successfully compiled the game! 🎉
 
 ## **🕹️ Step 5: Playing the Game on an Emulator**
 Now, let’s **test the game**!  
-
-### **📥 1️⃣ Download an Emulator**
-If you don’t have an emulator, download one here:  
-- [📥 **BGB (Windows)**](https://bgb.bircd.org/)  
-- [📥 **SameBoy (Mac/Linux)**](https://sameboy.github.io/)  
 
 ### **🎮 2️⃣ Load the Game**
 1. Open your **emulator**.  
