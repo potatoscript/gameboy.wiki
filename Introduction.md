@@ -1,4 +1,4 @@
-# 🎮 Introduction to Game Boy Color Programming in C 🎮  
+# 🎮 Introduction to Game Boy Color Programming in C
 
 In this tutorial, we’re going to learn how to create our very own **Game Boy Color** game using the **C programming language**! 🕹️ Instead of writing complex assembly code, we’ll use C, which makes game development easier and more beginner-friendly. By the end of this tutorial, you’ll know how to create a simple shooting game and run it on a real Game Boy Color! 🌟  
 
