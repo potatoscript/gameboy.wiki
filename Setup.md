@@ -79,6 +79,11 @@ We will use the **Command Prompt (Windows)** or **Terminal (macOS/Linux)** to co
 
 ---
 
+### 5⃣ **Gameboy Tile Designer** 🖥️  
+1. Install and download it from https://www.devrs.com/gb/hmgd/gbtd.html
+
+---
+
 ## 🚀 Step-by-Step Setup  
 
 ### ✅ **Step 1: Organizing Our Project Folder 📁**  
