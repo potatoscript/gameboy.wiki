@@ -1,3 +1,63 @@
+# **Tutorial 01: Setting Up Your Game Boy Color Development Environment** 🎮✨  
+
+This guide will walk you through setting up your Game Boy Color (GBC) development environment step by step. Even if you're a beginner, you'll be able to follow along! 🏫🔰  
+
+---
+
+## **1️⃣ Install GBDK (Game Boy Development Kit) 🛠️**  
+GBDK is a toolset that lets you write programs for the Game Boy using C.  
+
+### **📥 Download and Install GBDK**  
+1. Go to the official **GBDK download page**:  
+   👉 [https://sourceforge.net/projects/gbdk/](https://sourceforge.net/projects/gbdk/)  
+2. Click **Download Latest Version** 📥  
+3. Extract the downloaded ZIP file to a folder on your computer.  
+4. Inside the extracted folder, find the `bin`, `include`, and `lib` folders.  
+
+### **🔧 Set Up Environment Variables (Windows)**  
+To use GBDK from the command line, we need to set environment variables:  
+1. Open **File Explorer** 📁 and copy the path where you extracted GBDK (e.g., `C:\gbdk`).  
+2. Open the **Start Menu** and search for **Environment Variables** ⚙️.  
+3. Click **Edit the system environment variables**.  
+4. In the **System Properties** window, click **Environment Variables**.  
+5. Under **System Variables**, find **Path**, select it, and click **Edit**.  
+6. Click **New** and paste the path to the `bin` folder inside GBDK (e.g., `C:\gbdk\bin`).  
+7. Click **OK** and restart your computer 🔄.  
+
+### **🛠️ Test GBDK Installation**  
+1. Open **Command Prompt** (Windows Key + R → type `cmd` → Enter).  
+2. Type `lcc -v` and press Enter.  
+3. If GBDK is installed correctly, it will display version information. ✅  
+
+---
+
+## **2️⃣ Install BGB Emulator (To Run Your Game) 🕹️**  
+BGB is an emulator that allows you to test your Game Boy games.  
+
+### **📥 Download and Install BGB**  
+1. Go to the **BGB download page**:  
+   👉 [https://bgb.bircd.org/](https://bgb.bircd.org/)  
+2. Click **Download** 📥 and extract the ZIP file.  
+3. Open the `bgb.exe` file to start the emulator. 🎮  
+
+You’ll use BGB to test your Game Boy games after compiling them! 🚀  
+
+---
+
+## **3️⃣ Install GB Tile Designer (GBTD) 🎨**  
+GBTD lets you create graphics (sprites and tiles) for your Game Boy games.  
+
+### **📥 Download and Install GBTD**  
+1. Go to the **GBTD download page**:  
+   👉 [https://www.devrs.com/gb/hmgd/gbtd.html](https://www.devrs.com/gb/hmgd/gbtd.html)  
+2. Download and extract the ZIP file.  
+3. Open `gbtd.exe` to start designing your sprites! ✨  
+
+
+
+
+---
+
 # 🛠️ Setting Up Your Game Boy Color Development Environment 🎮  
 
 Before we start coding, we need to **set up** our tools! Just like building a LEGO set, we need all the right pieces before we can start. 🏗️  
