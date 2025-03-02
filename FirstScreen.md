@@ -1,3 +1,127 @@
+# **Tutorial 02: Creating `make.bat` to Compile & First Game (Smileface) 🎮😃**  
+
+In this tutorial, we’ll **write our first Game Boy program**, create a **sprite (smile face)** using **GB Tile Designer (GBTD)**, and compile it using a **batch script (`make.bat`)**. By the end, you’ll be able to run your first game on the BGB emulator! 🚀  
+
+---
+
+## **1️⃣ Creating a Batch Script (`make.bat`) for Compilation 🛠️**  
+
+### **Why Do We Need a Batch File? 🤔**  
+A batch file (`.bat`) allows us to **automate** the compilation process with just one double-click. Instead of typing commands in the terminal every time, we create a file that does it for us!  
+
+### **Steps to Create `make.bat`**  
+1. Open **Notepad** 📝.  
+2. Copy and paste the following code:  
+
+   ```batch
+   @echo off
+   lcc -o game.gb main.c
+   pause
+   ```
+   
+3. Click **File → Save As…** 💾  
+4. Choose **"All Files"** as the file type.  
+5. Name the file **`make.bat`** and save it in the same folder as your `main.c` file.  
+
+### **Explanation of `make.bat`**  
+| Code | Explanation |
+|------|------------|
+| `@echo off` | Hides command execution details for a cleaner look. |
+| `lcc -o game.gb main.c` | Uses **GBDK’s compiler (`lcc`)** to compile `main.c` and output a Game Boy ROM file named `game.gb`. |
+| `pause` | Keeps the command window open so you can see any errors or success messages. |
+
+---
+
+## **2️⃣ Creating a Smile Face Sprite Using GB Tile Designer (GBTD) 🎨**  
+
+Before we write the game code, we need a **sprite** (a graphical object in the game).  
+
+### **Steps to Create a Smile Face Tile**  
+1. **Open GB Tile Designer (`gbtd.exe`)**.  
+2. **Create a New Tile File**:  
+   - Click **File → New**.  
+   - Set **Tile Size** to **8x8 pixels** (Game Boy standard).  
+   - Set **Number of Tiles** to **2** (one for smile, one for blank).  
+3. **Draw the Smile Face**:  
+   - Use the **pencil tool 🖊️** to draw a simple smiley face.  
+   - Click **Tile 2** and leave it blank (for switching animation).  
+4. **Save the Tile Data**:  
+   - Click **File → Save As…**, name it **`smileface.gbr`**.  
+   - Click **Export → Export as C**.  
+   - Save as **`smileface.c`** in the same folder as `main.c`.  
+   
+---
+
+## **3️⃣ Writing the First Game (Smileface) 👾**  
+
+### **Creating `main.c`**
+Now let’s write the game code! Create a new file `main.c` in the same folder as `make.bat` and copy this:  
+
+```c
+#include <gb/gb.h>
+#include <stdio.h>
+#include "smileface.c"
+
+void main()
+{
+    UINT8 currentspriteindex = 0;
+
+    set_sprite_data(0, 2, TileLabel);
+    set_sprite_tile(0, 1);
+    move_sprite(0, 88, 78);
+    SHOW_SPRITES;
+
+    while (1)
+    {
+        if (currentspriteindex == 0)
+        {
+            currentspriteindex = 1;
+        }
+        else
+        {
+            currentspriteindex = 0;
+        }
+        set_sprite_tile(0, currentspriteindex);
+        delay(1000);
+    }
+}
+```
+
+### **Deep Explanation of Every Line**
+| Code | Explanation |
+|------|------------|
+| `#include <gb/gb.h>` | Includes the **GBDK library**, which provides Game Boy programming functions. |
+| `#include <stdio.h>` | Includes the standard **input/output library**, mainly used for debugging. |
+| `#include "smileface.c"` | Loads the **smile face sprite data** we created with GBTD. |
+| `void main()` | The main function where our game starts. |
+| `UINT8 currentspriteindex = 0;` | Creates a variable to keep track of which sprite is currently displayed. `UINT8` means an **8-bit unsigned integer** (0-255). |
+| `set_sprite_data(0, 2, TileLabel);` | Loads **2 tiles** from `smileface.c` into the Game Boy’s memory. |
+| `set_sprite_tile(0, 1);` | Sets **sprite 0** to use the first tile (smile face). |
+| `move_sprite(0, 88, 78);` | Moves **sprite 0** to **(88,78)** on the screen. |
+| `SHOW_SPRITES;` | Makes the sprite visible on the screen. |
+| `while (1) { ... }` | A **loop that runs forever**, updating the sprite every second. |
+| `if (currentspriteindex == 0) { currentspriteindex = 1; } else { currentspriteindex = 0; }` | Flips between the smile face and blank tile every second. |
+| `set_sprite_tile(0, currentspriteindex);` | Updates the sprite to show the selected tile. |
+| `delay(1000);` | Waits **1 second** before switching the sprite. |
+
+---
+
+## **4️⃣ Compiling and Running the Game 🚀**  
+
+### **Compile the Game**  
+1. Double-click **`make.bat`**.  
+2. If successful, you’ll see **`game.gb`** in your folder.  
+
+### **Run the Game in BGB Emulator**  
+1. Open **BGB Emulator (`bgb.exe`)**.  
+2. Drag and drop `game.gb` into the emulator window.  
+3. 🎮 **Your smile face should appear and blink every second!** 😃  
+
+
+
+---
+---
+
 # 🎯 **First Game: Your First Screen (Using C)**  
 
 Now that we have set up our tools, it's time to **make your first Game Boy Color game!** 🚀  
