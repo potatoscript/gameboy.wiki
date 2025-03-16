@@ -7,6 +7,9 @@
 | [First Game: Your First Screen in C](https://github.com/potatoscript/gameboy/wiki/FirstScreen) | How to create a simple screen in C that shows up when you start the game using `set_bkg_tiles` and other C functions. |
 | [Creating the Player Character in C](https://github.com/potatoscript/gameboy/wiki/PlayerCharacter) | Learn how to create your main character (e.g., spaceship or shooter) using C and display it on the screen with tile-based graphics. |
 | [Making the Player Move in C](https://github.com/potatoscript/gameboy/wiki/PlayerMovement) | How to make the player character move using Game Boy Color buttons (`joypad()` function) in C. |
+| [🎮 Moving Sprites with Joypad Input on Game Boy! 🚀](https://github.com/potatoscript/gameboy/wiki/MovingSpritesWithJoypad) | Learn how to control a sprite using the Game Boy's D-pad with the `joypad()` function in C! |
+
+
 | [Creating Bullets in C](https://github.com/potatoscript/gameboy/wiki/Bullets) | How to create bullets in C that the player can shoot to attack enemies using sprites or background tiles. |
 | [Adding Enemies in C](https://github.com/potatoscript/gameboy/wiki/Enemies) | How to add enemies in C, including their appearance, behavior, and movement on the screen. |
 | [Enemy Movement in C](https://github.com/potatoscript/gameboy/wiki/EnemyMovement) | Learn how to program enemy movement in C, either randomly or following the player using sprite data and update functions. |
