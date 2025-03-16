@@ -7,6 +7,8 @@ In this tutorial, we will learn **how to create a background** for our Game Boy 
 
 We will also **write C code** to load and scroll the background using **GBDK (Game Boy Development Kit)**.
 
+<img src="https://github.com/potatoscript/gameboy/blob/main/assets/MovingBackground.gif" width="350">
+
 ---
 
 # **🛠️ Step 1: Creating Background Tiles with GB Tile Designer**  
