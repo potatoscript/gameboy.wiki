@@ -71,6 +71,97 @@ move_win(7, 0);
 
 ---
 
+
+## 📚 **1. What Are LCD Interrupts?**  
+
+The Game Boy **draws the screen line by line** from top to bottom.  
+👉 The screen has **144 lines (scanlines)** numbered from **0 to 143**.  
+👉 When the Game Boy reaches a certain line, it can **interrupt** the normal flow and run a custom function.  
+
+---
+
+## 🎨 **2. What Does This Code Do?**  
+
+```c
+STAT_REG = 0x45;  // Enable LCD interrupt
+LYC_REG = 0x08;   // Trigger on the 8th scanline
+```
+
+✅ **Explanation:**  
+
+### 🔥 **STAT_REG = 0x45**  
+- `STAT_REG` controls how the Game Boy monitors the screen.  
+- `0x45` (in hexadecimal) is equal to **01000101** in binary.  
+
+Let’s break it down:  
+
+| Bit | Value | Purpose                      |
+|-----|-------|-----------------------------|
+| 6   | 1     | Enable LY=LYC interrupt       |
+| 5   | 0     | Unused                        |
+| 4   | 1     | Select LY=LYC condition       |
+| 3   | 0     | Unused                        |
+| 2   | 0     | Mode 10 (HBlank) Disabled     |
+| 1   | 1     | Mode 01 (VBlank) Enabled      |
+| 0   | 0     | Mode 00 (OAM scan) Disabled   |
+
+🎯 **Key point:**  
+- Bit 6 (`1`) – Enable **LYC interrupt** (fires when current line `LY` equals the target line `LYC_REG`).  
+- Bit 4 (`1`) – Compare the **current line (LY)** with **target line (LYC)** to trigger the interrupt.  
+
+---
+
+### 📏 **LYC_REG = 0x08**  
+
+✅ **LYC_REG** tells the Game Boy which scanline should trigger the interrupt.  
+
+- `0x08` is **8** in decimal.  
+- This means the interrupt happens at **line 8**.  
+
+---
+
+## 🛑 **3. What Happens Behind the Scenes?**  
+
+### 🎬 **Step 1: Screen Rendering Starts**  
+- The Game Boy draws scanline 0, then 1, 2, 3… up to 144.  
+
+### 🎬 **Step 2: At Line 8**  
+- When the screen reaches line **8** (`LYC_REG = 8`), the Game Boy checks:  
+  - **LY == LYC** → YES! An **LCD interrupt** is triggered.  
+  - The custom function (`interruptLCD()`) runs.  
+
+---
+
+## ⚡ **4. Why Do We Use This?**  
+
+In this project:  
+✅ We hide the window at line 8 with `HIDE_WIN`.  
+✅ After line 8, the window stays hidden.  
+
+---
+
+## 🎮 **5. Complete Code with Explanation**  
+
+```c
+void interruptLCD(){
+    HIDE_WIN;  // Hide the window at scanline 8
+}
+
+void main(){
+    STAT_REG = 0x45;  // Enable LY=LYC interrupt
+    LYC_REG = 0x08;   // Trigger on scanline 8
+
+    disable_interrupts();
+    add_LCD(interruptLCD);  // Attach LCD interrupt to our function
+    enable_interrupts();
+    set_interrupts(VBL_IFLAG | LCD_IFLAG);
+}
+```
+
+
+
+---
+
 ## 🎨 **1.5 Showing the Background and Window**  
 
 After setting up, enable the background and window layers:  
