@@ -222,3 +222,126 @@ Now let’s review how everything works in one flow:
 5. The sound plays when the button is pressed, and you hear the effect!
 
 ---
+
+## Game Boy Sound Programming Tutorial
+
+In this tutorial, we will explore how to program sound on the Game Boy using C. The Game Boy's sound is controlled through several registers, and you will need to manipulate these registers to produce different sounds, melodies, or effects.
+
+### Step 1: Initial Setup
+Before starting the sound, we need to enable the sound system. There are a few registers involved in setting up the sound channels, and we must ensure that they are correctly configured.
+
+- `NR52_REG` enables the sound system.
+- `NR50_REG` sets the volume for the left and right channels.
+- `NR51_REG` selects which sound channels to use.
+
+Here is the code for this setup:
+
+```c
+NR52_REG = 0x80;  // Turn on sound
+NR50_REG = 0x77;  // Max volume for both channels
+NR51_REG = 0xFF;  // Enable all four sound channels
+```
+
+### Step 2: Background and Sound Setup
+In this step, we will set the background data and tiles to display a simple background. We will also prepare the sound settings for one of the channels.
+
+Here’s the code for setting the background and initializing the sound for one channel:
+
+```c
+set_bkg_data(0, 7, backgroundtiles);
+set_bkg_tiles(0, 0, 40, 18, background);
+SHOW_BKG;
+DISPLAY_ON;
+```
+
+### Step 3: Play a Sound
+Now that the basic setup is complete, we will write code to play a sound when a button is pressed on the Game Boy.
+
+Here’s the key part of the code for handling button presses and playing the sound:
+
+```c
+while (1)
+{
+    UBYTE joypad_state = joypad();
+    scroll_bkg(1, 0);
+
+    if (joypad_state)
+    {
+        // Channel 1 - Frequency sweep settings
+        NR10_REG = 0x16;  // Sweep time, direction, and shift amount
+
+        // Channel 1 - Wave pattern duty and sound length
+        NR11_REG = 0x40;  // Duty cycle 1 (25%), long sound length
+
+        // Channel 1 - Volume envelope
+        NR12_REG = 0x73;  // Initial volume, sweep down, and step length
+
+        // Channel 1 - Frequency LSbs
+        NR13_REG = 0x00;
+
+        // Channel 1 - Playback and frequency MSbs
+        NR14_REG = 0xC3;  // Initialize, no consecutive, frequency 0x300
+
+        delay(1000);
+    }
+
+    delay(100);
+}
+```
+
+### Step 4: Convert Binary to Hex
+To convert the binary values in your program (such as `0x80`, `0x77`, etc.) into their hexadecimal equivalents, you can use the **[Binary to Hex Converter](https://www.binaryhexconverter.com/binary-to-hex-converter)**. This online tool makes it easy to convert binary strings to hex values without manually calculating them.
+
+### Full Example Code:
+Here is the full example code to run the Game Boy sound program:
+
+```c
+#include <gb/gb.h>
+#include <stdio.h>
+#include "smileface.c"
+#include "simplebackground.c"
+#include "simplebackgroundmap.c"
+
+void main()
+{
+    // Enable sound
+    NR52_REG = 0x80;  // Turn on sound
+    NR50_REG = 0x77;  // Max volume for both channels
+    NR51_REG = 0xFF;  // Enable all sound channels
+
+    // Set background data and tiles
+    set_bkg_data(0, 7, backgroundtiles);
+    set_bkg_tiles(0, 0, 40, 18, background);
+    SHOW_BKG;
+    DISPLAY_ON;
+
+    while (1)
+    {
+        UBYTE joypad_state = joypad();
+        scroll_bkg(1, 0);
+
+        if (joypad_state)
+        {
+            // Channel 1 - Frequency sweep settings
+            NR10_REG = 0x16;  // Sweep time, direction, and shift amount
+
+            // Channel 1 - Wave pattern duty and sound length
+            NR11_REG = 0x40;  // Duty cycle 1 (25%), long sound length
+
+            // Channel 1 - Volume envelope
+            NR12_REG = 0x73;  // Initial volume, sweep down, and step length
+
+            // Channel 1 - Frequency LSbs
+            NR13_REG = 0x00;
+
+            // Channel 1 - Playback and frequency MSbs
+            NR14_REG = 0xC3;  // Initialize, no consecutive, frequency 0x300
+
+            delay(1000);
+        }
+
+        delay(100);
+    }
+}
+```
+
